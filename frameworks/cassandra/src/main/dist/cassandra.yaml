@@ -1,0 +1,176 @@
+cluster_name: {{CASSANDRA_CLUSTER_NAME}}
+rpc_address: {{MESOS_CONTAINER_IP}}
+listen_address: {{MESOS_CONTAINER_IP}}
+hints_directory: {{MESOS_SANDBOX}}/container-path/hints
+data_file_directories:
+  - {{MESOS_SANDBOX}}/container-path/data
+commitlog_directory: {{MESOS_SANDBOX}}/container-path/commitlog
+saved_caches_directory: {{MESOS_SANDBOX}}/container-path/saved_caches
+seed_provider:
+    - class_name: {{CASSANDRA_SEED_PROVIDER_CLASS}}
+      parameters:
+          - seeds: "{{LOCAL_SEEDS}}{{#REMOTE_SEEDS}},{{REMOTE_SEEDS}}{{/REMOTE_SEEDS}}"
+num_tokens: {{CASSANDRA_NUM_TOKENS}}
+hinted_handoff_enabled: {{CASSANDRA_HINTED_HANDOFF_ENABLED}}
+max_hint_window_in_ms: {{CASSANDRA_MAX_HINT_WINDOW_IN_MS}}
+hinted_handoff_throttle_in_kb: {{CASSANDRA_HINTED_HANDOFF_THROTTLE_IN_KB}}
+max_hints_delivery_threads: {{CASSANDRA_MAX_HINTS_DELIVERY_THREADS}}
+hints_flush_period_in_ms: {{CASSANDRA_HINTS_FLUSH_PERIOD_IN_MS}}
+max_hints_file_size_in_mb: {{CASSANDRA_MAX_HINTS_FILE_SIZE_IN_MB}}
+batchlog_replay_throttle_in_kb: {{CASSANDRA_BATCHLOG_REPLAY_THROTTLE_IN_KB}}
+authenticator: {{CASSANDRA_AUTHENTICATOR}}
+authorizer: {{CASSANDRA_AUTHORIZER}}
+partitioner: {{CASSANDRA_PARTITIONER}}
+key_cache_save_period: {{CASSANDRA_KEY_CACHE_SAVE_PERIOD}}
+row_cache_size_in_mb: {{CASSANDRA_ROW_CACHE_SIZE_IN_MB}}
+row_cache_save_period: {{CASSANDRA_ROW_CACHE_SAVE_PERIOD}}
+commitlog_sync_period_in_ms: {{CASSANDRA_COMMITLOG_SYNC_PERIOD_IN_MS}}
+{{#CASSANDRA_COMMITLOG_SYNC_BATCH_WINDOW_IN_MS}}
+commitlog_sync_batch_window_in_ms: {{CASSANDRA_COMMITLOG_SYNC_BATCH_WINDOW_IN_MS}}
+{{/CASSANDRA_COMMITLOG_SYNC_BATCH_WINDOW_IN_MS}}
+commitlog_segment_size_in_mb: {{CASSANDRA_COMMITLOG_SEGMENT_SIZE_IN_MB}}
+commitlog_total_space_in_mb: {{CASSANDRA_COMMITLOG_TOTAL_SPACE_IN_MB}}
+concurrent_reads: {{CASSANDRA_CONCURRENT_READS}}
+concurrent_writes: {{CASSANDRA_CONCURRENT_WRITES}}
+concurrent_counter_writes: {{CASSANDRA_CONCURRENT_COUNTER_WRITES}}
+concurrent_materialized_view_writes: {{CASSANDRA_MATERIALIZED_VIEW_WRITES}}
+memtable_allocation_type: {{CASSANDRA_MEMTABLE_ALLOCATION_TYPE}}
+index_summary_resize_interval_in_minutes: {{CASSANDRA_INDEX_SUMMARY_RESIZE_INTERVAL_IN_MINUTES}}
+storage_port: {{CASSANDRA_STORAGE_PORT}}
+ssl_storage_port: {{CASSANDRA_SSL_STORAGE_PORT}}
+start_native_transport: {{CASSANDRA_START_NATIVE_TRANSPORT}}
+native_transport_port: {{CASSANDRA_NATIVE_TRANSPORT_PORT}}
+start_rpc: {{CASSANDRA_START_RPC}}
+rpc_port: {{CASSANDRA_RPC_PORT}}
+rpc_keepalive: {{CASSANDRA_RPC_KEEPALIVE}}
+thrift_framed_transport_size_in_mb: {{CASSANDRA_THRIFT_FRAMED_TRANSPORT_SIZE_IN_MB}}
+tombstone_warn_threshold: {{CASSANDRA_TOMBSTONE_WARN_THRESHOLD}}
+tombstone_failure_threshold: {{CASSANDRA_TOMBSTONE_FAILURE_THRESHOLD}}
+column_index_size_in_kb: {{CASSANDRA_COLUMN_INDEX_SIZE_IN_KB}}
+batch_size_warn_threshold_in_kb: {{CASSANDRA_BATCH_SIZE_WARN_THRESHOLD_IN_KB}}
+batch_size_fail_threshold_in_kb: {{CASSANDRA_BATCH_SIZE_FAIL_THRESHOLD_IN_KB}}
+compaction_throughput_mb_per_sec: {{CASSANDRA_COMPACTION_THROUGHPUT_MB_PER_SEC}}
+sstable_preemptive_open_interval_in_mb: {{CASSANDRA_SSTABLE_PREEMPTIVE_OPEN_INTERVAL_IN_MB}}
+read_request_timeout_in_ms: {{CASSANDRA_READ_REQUEST_TIMEOUT_IN_MS}}
+range_request_timeout_in_ms: {{CASSANDRA_RANGE_REQUEST_TIMEOUT_IN_MS}}
+write_request_timeout_in_ms: {{CASSANDRA_WRITE_REQUEST_TIMEOUT_IN_MS}}
+counter_write_request_timeout_in_ms: {{CASSANDRA_COUNTER_WRITE_REQUEST_TIMEOUT_IN_MS}}
+internode_compression: {{CASSANDRA_INTERNODE_COMPRESSION}}
+cas_contention_timeout_in_ms: {{CASSANDRA_CAS_CONTENTION_TIMEOUT_IN_MS}}
+truncate_request_timeout_in_ms: {{CASSANDRA_TRUNCATE_REQUEST_TIMEOUT_IN_MS}}
+request_timeout_in_ms: {{CASSANDRA_REQUEST_TIMEOUT_IN_MS}}
+dynamic_snitch_update_interval_in_ms: {{CASSANDRA_DYNAMIC_SNITCH_UPDATE_INTERVAL_IN_MS}}
+dynamic_snitch_reset_interval_in_ms: {{CASSANDRA_DYNAMIC_SNITCH_RESET_INTERVAL_IN_MS}}
+dynamic_snitch_badness_threshold: {{CASSANDRA_DYNAMIC_SNITCH_BADNESS_THRESHOLD}}
+unlogged_batch_across_partitions_warn_threshold: {{CASSANDRA_UNLOGGED_BATCH_ACROSS_PARTITIONS_WARN_THRESHOLD}}
+compaction_large_partition_warning_threshold_mb: {{CASSANDRA_COMPACTION_LARGE_PARTITION_WARNING_THRESHOLD_MB}}
+request_scheduler: {{CASSANDRA_REQUEST_SCHEDULER}}
+{{#SECURITY_TRANSPORT_ENCRYPTION_ENABLED}}
+server_encryption_options:
+    internode_encryption: all
+    keystore: node.keystore
+    keystore_password: notsecure
+    truststore: node.truststore
+    truststore_password: notsecure
+    protocol: TLSv1.2
+    cipher_suites: [TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_RSA_WITH_AES_128_CBC_SHA256, TLS_RSA_WITH_AES_128_CBC_SHA]
+{{/SECURITY_TRANSPORT_ENCRYPTION_ENABLED}}
+{{#SECURITY_TRANSPORT_ENCRYPTION_ENABLED}}
+client_encryption_options:
+    enabled: true
+{{#SECURITY_TRANSPORT_ENCRYPTION_ALLOW_PLAINTEXT}}
+    optional: true
+{{/SECURITY_TRANSPORT_ENCRYPTION_ALLOW_PLAINTEXT}}
+{{^SECURITY_TRANSPORT_ENCRYPTION_ALLOW_PLAINTEXT}}
+    optional: false
+{{/SECURITY_TRANSPORT_ENCRYPTION_ALLOW_PLAINTEXT}}
+    keystore: node.keystore
+    keystore_password: notsecure
+    protocol: TLSv1.2
+    cipher_suites: [TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256, TLS_RSA_WITH_AES_128_CBC_SHA256, TLS_RSA_WITH_AES_128_CBC_SHA]
+{{/SECURITY_TRANSPORT_ENCRYPTION_ENABLED}}
+inter_dc_tcp_nodelay: {{CASSANDRA_INTER_DC_TCP_NODELAY}}
+tracetype_query_ttl: {{CASSANDRA_TRACETYPE_QUERY_TTL}}
+tracetype_repair_ttl: {{CASSANDRA_TRACETYPE_REPAIR_TTL}}
+gc_warn_threshold_in_ms: {{CASSANDRA_GC_WARN_THRESHOLD_IN_MS}}
+enable_user_defined_functions: {{CASSANDRA_ENABLE_USER_DEFINED_FUNCTIONS}}
+enable_scripted_user_defined_functions: {{CASSANDRA_ENABLE_SCRIPTED_USER_DEFINED_FUNCTIONS}}
+windows_timer_interval: {{CASSANDRA_WINDOWS_TIMER_INTERVAL}}
+role_manager: {{CASSANDRA_ROLE_MANAGER}}
+roles_validity_in_ms: {{ROLES_VALIDITY_IN_MS}}
+permissions_validity_in_ms: {{PERMISSIONS_VALIDITY_IN_MS}}
+disk_failure_policy: {{CASSANDRA_DISK_FAILURE_POLICY}}
+commit_failure_policy: {{CASSANDRA_COMMIT_FAILURE_POLICY}}
+key_cache_size_in_mb: {{CASSANDRA_KEY_CACHE_SIZE_IN_MB}}
+counter_cache_size_in_mb: {{CASSANDRA_COUNTER_CACHE_SIZE_IN_MB}}
+counter_cache_save_period: {{CASSANDRA_COUNTER_CACHE_SAVE_PERIOD}}
+commitlog_sync: {{CASSANDRA_COMMITLOG_SYNC}}
+index_summary_capacity_in_mb: {{CASSANDRA_INDEX_SUMMARY_CAPACITY_IN_MB}}
+trickle_fsync: {{CASSANDRA_TRICKLE_FSYNC}}
+trickle_fsync_interval_in_kb: {{CASSANDRA_TRICKLE_FSYNC_INTERVAL_IN_KB}}
+rpc_server_type: {{CASSANDRA_RPC_SERVER_TYPE}}
+incremental_backups: {{CASSANDRA_INCREMENTAL_BACKUPS}}
+snapshot_before_compaction: {{CASSANDRA_SNAPSHOT_BEFORE_COMPACTION}}
+auto_snapshot: {{CASSANDRA_AUTO_SNAPSHOT}}
+cross_node_timeout: {{CASSANDRA_CROSS_NODE_TIMEOUT}}
+endpoint_snitch: {{CASSANDRA_ENDPOINT_SNITCH}}
+roles_update_interval_in_ms: {{ROLES_UPDATE_INTERVAL_IN_MS}}
+permissions_update_interval_in_ms: {{PERMISSIONS_UPDATE_INTERVAL_IN_MS}}
+key_cache_keys_to_save: {{CASSANDRA_KEY_CACHE_KEYS_TO_SAVE}}
+row_cache_keys_to_save: {{CASSANDRA_ROW_CACHE_KEYS_TO_SAVE}}
+counter_cache_keys_to_save: {{CASSANDRA_COUNTER_CACHE_KEYS_TO_SAVE}}
+file_cache_size_in_mb: {{CASSANDRA_FILE_CACHE_SIZE_IN_MB}}
+memtable_heap_space_in_mb: {{CASSANDRA_MEMTABLE_HEAP_SPACE_IN_MB}}
+memtable_offheap_space_in_mb: {{CASSANDRA_MEMTABLE_OFFHEAP_SPACE_IN_MB}}
+memtable_cleanup_threshold: {{CASSANDRA_MEMTABLE_CLEANUP_THRESHOLD}}
+memtable_flush_writers: {{CASSANDRA_MEMTABLE_FLUSH_WRITERS}}
+listen_on_broadcast_address: {{CASSANDRA_LISTEN_ON_BROADCAST_ADDRESS}}
+internode_authenticator: {{CASSANDRA_INTERNODE_AUTHENTICATOR}}
+native_transport_max_threads: {{CASSANDRA_NATIVE_TRANSPORT_MAX_THREADS}}
+native_transport_max_frame_size_in_mb: {{CASSANDRA_NATIVE_TRANSPORT_MAX_FRAME_SIZE_IN_MB}}
+native_transport_max_concurrent_connections: {{CASSANDRA_NATIVE_TRANSPORT_MAX_CONCURRENT_CONNECTIONS}}
+native_transport_max_concurrent_connections_per_ip: {{CASSANDRA_NATIVE_TRANSPORT_MAX_CONCURRENT_CONNECTIONS_PER_IP}}
+rpc_min_threads: {{CASSANDRA_RPC_MIN_THREADS}}
+rpc_max_threads: {{CASSANDRA_RPC_MAX_THREADS}}
+rpc_send_buff_size_in_bytes: {{CASSANDRA_RPC_SEND_BUFF_SIZE_IN_BYTES}}
+rpc_recv_buff_size_in_bytes: {{CASSANDRA_RPC_RECV_BUFF_SIZE_IN_BYTES}}
+concurrent_compactors: {{CASSANDRA_CONCURRENT_COMPACTORS}}
+stream_throughput_outbound_megabits_per_sec: {{CASSANDRA_STREAM_THROUGHPUT_OUTBOUND_MEGABITS_PER_SEC}}
+inter_dc_stream_throughput_outbound_megabits_per_sec: {{CASSANDRA_INTER_DC_STREAM_THROUGHPUT_OUTBOUND_MEGABITS_PER_SEC}}
+streaming_keep_alive_period_in_secs: {{CASSANDRA_STREAMING_KEEP_ALIVE_PERIOD_IN_SECS}}
+phi_convict_threshold: {{CASSANDRA_PHI_CONVICT_THRESHOLD}}
+buffer_pool_use_heap_if_exhausted: {{CASSANDRA_BUFFER_POOL_USE_HEAP_IF_EXHAUSTED}}
+disk_optimization_strategy: {{CASSANDRA_DISK_OPTIMIZATION_STRATEGY}}
+max_value_size_in_mb: {{CASSANDRA_MAX_VALUE_SIZE_IN_MB}}
+otc_coalescing_strategy: {{CASSANDRA_OTC_COALESCING_STRATEGY}}
+credentials_validity_in_ms: {{CREDENTIALS_VALIDITY_IN_MS}}
+credentials_update_interval_in_ms: {{CREDENTIALS_UPDATE_INTERVAL_IN_MS}}
+permissions_cache_max_entries: {{PERMISSIONS_CACHE_MAX_ENTRIES}}
+cdc_enabled: {{CASSANDRA_CDC_ENABLED}}
+{{#CASSANDRA_CDC_ENABLED}}
+cdc_total_space_in_mb: {{CASSANDRA_CDC_FREE_SPACE_CHECK_INTERVAL_MS}}
+cdc_free_space_check_interval_ms: {{CASSANDRA_CDC_TOTAL_SPACE_IN_MB}}
+{{/CASSANDRA_CDC_ENABLED}}
+prepared_statements_cache_size_mb: {{CASSANDRA_PREPARED_STATEMENTS_CACHE_SIZE_MB}}
+thrift_prepared_statements_cache_size_mb: {{CASSANDRA_THRIFT_PREPARED_STATEMENTS_CACHE_SIZE_MB}}
+column_index_cache_size_in_kb: {{CASSANDRA_COLUMN_INDEX_CACHE_SIZE_IN_KB}}
+slow_query_log_timeout_in_ms: {{CASSANDRA_SLOW_QUERY_LOG_TIMEOUT_IN_MS}}
+back_pressure_enabled: {{CASSANDRA_BACK_PRESSURE_ENABLED}}
+{{#CASSANDRA_BACK_PRESSURE_ENABLED}}
+back_pressure_strategy:
+   - class_name: {{CASSANDRA_BACK_PRESSURE_STRATEGY_CLASS}}
+     parameters:
+       - high_ratio: {{CASSANDRA_BACK_PRESSURE_HIGH_RATIO}}
+         factor: {{CASSANDRA_BACK_PRESSURE_FACTOR}}
+         flow: {{CASSANDRA_BACK_PRESSURE_FLOW}}
+{{/CASSANDRA_BACK_PRESSURE_ENABLED}}
+{{#AUTHENTICATION_CUSTOM_YAML_BLOCK_BASE64}}
+{{{AUTHENTICATION_CUSTOM_YAML_BLOCK}}}
+{{/AUTHENTICATION_CUSTOM_YAML_BLOCK_BASE64}}
+repair_session_max_tree_depth: {{CASSANDRA_REPAIR_SESSION_MAX_TREE_DEPTH}}
+
+#########################
+# EXPERIMENTAL FEATURES #
+#########################
+enable_sasi_indexes: {{CASSANDRA_ENABLE_SASI_INDEXES}}
+enable_materialized_views: {{CASSANDRA_ENABLE_MATERIALIZED_VIEWS}}
